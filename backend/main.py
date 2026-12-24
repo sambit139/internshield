@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from backend.detector import analyze_offer
+from backend.detector import analyze_offer, model, MODEL_STATUS
 
 
 app = FastAPI(
@@ -77,8 +77,19 @@ def home():
 
 @app.get("/health")
 def health():
+
+    if model is None:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "error",
+                "model_status": MODEL_STATUS
+            }
+        )
+
     return {
-        "status": "ok"
+        "status": "ok",
+        "model_status": "loaded"
     }
 
 
