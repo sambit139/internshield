@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Datasets and downloaded files
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Legacy model backup
+backend/fraud_email_model.pkl
